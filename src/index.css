@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-primary: #006DFF; /* Primary stays vibrant */
+  --color-secondary: #2D8CFF;
+  --color-glow: var(--glow);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-gray: var(--gray);
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  
+  --shadow-glow-primary: 0 0 20px rgba(0, 109, 255, 0.5);
+  --shadow-glow-secondary: 0 0 20px rgba(45, 140, 255, 0.5);
+  
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out forwards;
+}
+
+@layer base {
+  :root, .dark {
+    --bg: #050608;
+    --surface: #0E1014;
+    --text: #FFFFFF;
+    --muted: #C8D0D8;
+    --border: #2A2F38;
+    --gray: #7E8794;
+    --glow: #46B6FF;
+    --text-glow-shadow: 0 0 10px rgba(70, 182, 255, 0.5);
+  }
+  
+  .light {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569; /* Slate 600 - Darker for better contrast */
+    --border: #CBD5E1; /* Slate 300 - Darker borders for visibility */
+    --gray: #64748B;
+    --glow: #006DFF; /* Deeper blue for better contrast */
+    --text-glow-shadow: 0 0 15px rgba(0, 109, 255, 0.2); /* Softer shadow in light mode */
+  }
+
+  html, body {
+    @apply bg-background text-text font-sans antialiased transition-colors duration-500;
+    top: 0px !important; /* Prevent translate from pushing body down */
+    position: static !important;
+  }
+
+  /* Aggressively Hide All Google Translate UI Elements */
+  .goog-te-banner-frame,
+  .goog-te-banner-frame.skiptranslate,
+  #goog-gt-tt,
+  .goog-te-spinner-pos,
+  .VIpgJd-ZVi9od-ORHb-OEVmcd,
+  #google_translate_element {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  
+  /* Target the iframe directly if classes change */
+  iframe[src*="translate.googleapis.com"],
+  iframe.skiptranslate {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  
+  .goog-text-highlight {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading uppercase tracking-wider font-bold;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-surface/60 backdrop-blur-md border border-border transition-colors duration-500;
+  }
+  .glass-card {
+    @apply bg-surface/40 backdrop-blur-md border border-border shadow-lg transition-colors duration-500;
+  }
+  .text-glow {
+    text-shadow: var(--text-glow-shadow);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
